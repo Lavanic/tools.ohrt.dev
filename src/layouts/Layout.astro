@@ -178,6 +178,16 @@ const built = new Date().toLocaleString('en-US', {
     }
   }
 
+  /* instagram's browser ignores the root colour and shows white past the page's ends. a sheet
+     pinned behind the page shows instead: header blue for the top half, footer grey below */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(#3a587a 50%, #4f4f4f 50%);
+  }
+
   /* a column at least as tall as the screen, so the footer sits at the bottom of a short page */
   body {
     display: flex;
